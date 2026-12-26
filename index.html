@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9e7df">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Stillday">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Stillday</title>
+<style>
+:root{--ink:#20251f;--muted:#73796f;--paper:#eeede6;--card:#f8f7f1;--line:#deded4;--green:#344c3d;--sage:#a9b8a3;--gold:#d5b77d;--safe:env(safe-area-inset-bottom,0px);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink)}body{padding:env(safe-area-inset-top) 0 calc(var(--safe) + 12px);-webkit-tap-highlight-color:transparent}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #9caf99;outline-offset:3px}
+.app{max-width:520px;margin:auto;min-height:100svh;display:flex;flex-direction:column;padding:16px 19px 14px}.top{display:flex;align-items:center;justify-content:space-between;padding:5px 2px 15px}.brand{font-family:Georgia,serif;font-size:22px;letter-spacing:-.7px}.date{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}.top-actions{display:flex;gap:8px}.iconbtn{border:1px solid var(--line);background:#f5f4ed;border-radius:50%;width:39px;height:39px;color:var(--green);font-size:16px}
+.scene{height:clamp(190px,31vh,270px);border-radius:23px;overflow:hidden;position:relative;background:linear-gradient(160deg,#d8d7c9,#aab8a5 58%,#617765);margin-bottom:19px;isolation:isolate;transition:background 1s ease}
+.scene:before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#f4e5bd;opacity:.85;top:var(--sun-y,22%);left:var(--sun-x,67%);filter:blur(.3px);transition:all 1.2s ease}
+.scene:after{content:"";position:absolute;inset:auto -10% -42% -10%;height:65%;background:linear-gradient(150deg,#7d8e78,#3e5948);border-radius:50% 50% 0 0;transform:rotate(-5deg)}
+.hill{position:absolute;z-index:1;bottom:-24%;left:-14%;width:78%;height:56%;border-radius:50%;background:#89977d;transform:rotate(12deg)}
+.hill.two{left:46%;bottom:-32%;background:#657c69;transform:rotate(-14deg)}
+.scene-label{position:absolute;z-index:3;left:17px;bottom:15px;color:#fff;font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 8px #23372b}
+.scene-mark{position:absolute;z-index:2;left:50%;top:47%;transform:translate(-50%,-50%);font-size:58px;filter:drop-shadow(0 8px 8px #30453833)}
+.scene.night{background:linear-gradient(160deg,#29394a,#64717a 60%,#3e514d)}.scene.night:before{background:#f2e8c9;width:80px;height:80px;opacity:.9;box-shadow:0 0 0 14px #ffffff0b;top:16%;left:72%}.scene.night:after{background:linear-gradient(150deg,#394c4c,#202f31)}.scene.night .hill{background:#52605a}.scene.night .hill.two{background:#354641}
+.scene.dawn{background:linear-gradient(160deg,#e6c7a5,#d8bca0 48%,#788d82)}.scene.dawn:before{background:#fff0cb;top:40%;left:70%;width:120px;height:120px}
+.scene.work{background:linear-gradient(150deg,#d9d8cb,#aab8ad 58%,#758a7b)}.scene.food{background:linear-gradient(145deg,#d9c9a8,#a8b69d 70%,#71836f)}.scene.move{background:linear-gradient(145deg,#b9c9c2,#839e91 65%,#526e61)}.scene.reflect{background:linear-gradient(145deg,#c6c9c0,#a5b5a6 60%,#6f8374)}
+.card{background:var(--card);border:1px solid #e4e2d9;border-radius:25px;padding:23px 21px 19px;box-shadow:0 12px 40px #26372a0a;flex:1;display:flex;flex-direction:column;min-height:330px}
+.eyebrow{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase}.category{color:var(--green);font-weight:650}.time{font-variant-numeric:tabular-nums}
+h1{font:500 clamp(31px,8vw,39px)/1.03 Georgia,serif;letter-spacing:-1.1px;margin:19px 0 9px}.duration{font-size:13px;color:var(--muted);margin-bottom:17px}.steps{padding:0;margin:0;list-style:none;display:grid;gap:12px}.steps li{font-size:15px;line-height:1.4;display:flex;gap:11px;align-items:flex-start}.steps li:before{content:"";width:6px;height:6px;border-radius:50%;background:#9bab91;margin-top:7px;flex:none}
+.lastnote{background:#f0f0e8;border-radius:13px;padding:11px 13px;margin-top:15px;font-size:12px;color:#656e63;line-height:1.45}.lastnote b{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;color:#465648}
+.card-bottom{margin-top:auto;padding-top:22px}.primary{width:100%;border:0;background:var(--green);color:white;border-radius:15px;padding:16px 18px;font-weight:600;font-size:15px;min-height:54px}.secondary-row{display:flex;gap:9px;margin-top:9px}.secondary{flex:1;border:1px solid var(--line);background:transparent;border-radius:13px;padding:12px 8px;color:#566052;font-size:13px;min-height:45px}.quiet{border:0;background:transparent;color:#778074;font-size:12px;padding:12px}
+.nav{display:flex;justify-content:space-around;padding:14px 0 3px;margin-top:9px}.nav button{border:0;background:none;color:#7a8177;font-size:11px;padding:8px 13px}.nav button span{display:block;font-size:18px;margin-bottom:3px}.nav button.active{color:var(--green);font-weight:700}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:19px;margin:10px 0}.panel h2{font:500 25px Georgia,serif;margin:0 0 14px}.muted{color:var(--muted);font-size:13px;line-height:1.5}.field{width:100%;border:1px solid var(--line);background:#fbfaf5;border-radius:12px;padding:12px;color:var(--ink);margin:7px 0}.textarea{min-height:90px;resize:vertical}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.smallbtn{border:1px solid var(--line);background:#f7f6ef;border-radius:11px;padding:10px;color:var(--green);font-size:12px}.entry{border-top:1px solid var(--line);padding:13px 0}.entry:first-child{border:0}.entry strong{font-size:14px}.stars{display:flex;gap:7px;margin:9px 0}.stars button{border:1px solid var(--line);border-radius:10px;background:transparent;padding:8px 12px;color:#777}.stars button.sel{background:#e3e8dd;color:#314a3b;border-color:#a8b8a4}
+.hidden{display:none!important}.overlay{position:fixed;inset:0;background:#18231dcc;z-index:10;display:flex;align-items:flex-end;justify-content:center;padding:12px}.sheet{background:var(--card);width:min(520px,100%);border-radius:25px 25px 18px 18px;padding:23px;max-height:88svh;overflow:auto}.sheet h2{font:500 27px Georgia,serif;margin:0 0 8px}.sheet-actions{display:flex;gap:9px;margin-top:14px}.sheet-actions button{flex:1}
+.timer{font-variant-numeric:tabular-nums;font-size:13px;color:var(--green)}
+.gym-ex{padding:12px 0;border-top:1px solid var(--line)}.gym-ex:first-child{border:0}.setrow{display:flex;gap:6px;margin-top:9px}.setrow button{flex:1;border:1px solid var(--line);background:transparent;border-radius:9px;padding:9px 2px;font-size:11px}.setrow button.done{background:#e1e9df;border-color:#9cac99}
+@media(min-width:700px){body{padding-top:25px}.app{min-height:900px}.scene{height:250px}.card{min-height:400px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div><div class="brand">stillday<span style="color:#9bab91">.</span></div><div class="date" id="dateLine">A quieter kind of day</div></div><div class="top-actions"><button class="iconbtn" id="backupBtn" aria-label="Backup and restore">↥</button><button class="iconbtn" id="journalBtn" aria-label="Journal">≡</button></div></header>
+<main id="main">
+<div class="scene" id="scene" aria-hidden="true"><div class="hill"></div><div class="hill two"></div><div class="scene-mark" id="sceneMark">☀</div><div class="scene-label" id="sceneLabel">A new day, at your pace</div></div>
+<section class="card" id="focusCard" aria-live="polite">
+<div class="eyebrow"><span class="category" id="category">FITNESS</span><span class="time" id="clock">--:--</span></div>
+<h1 id="activity">Finding your next step</h1><div class="duration" id="duration"></div><ul class="steps" id="steps"></ul><div id="lastnote"></div>
+<div class="card-bottom"><button class="primary" id="doneBtn">I'm done</button><div class="secondary-row"><button class="secondary" id="skipBtn">Not today</button><button class="secondary" id="backBtn">Back</button></div><button class="quiet" id="extraBtn">A little more time</button></div>
+</section>
+</main>
+<section id="journalView" class="hidden">
+<div class="panel"><div class="row"><h2 style="flex:2">Your journal</h2><button class="smallbtn" id="copyWeek">Copy this week</button></div><p class="muted">A record of what happened, without a score for the day.</p><select class="field" id="filterActivity"><option value="">All activities</option></select><div id="journalEntries"></div></div>
+</section>
+<nav class="nav"><button class="active" data-tab="today"><span>◒</span>Today</button><button data-tab="journal"><span>▤</span>Journal</button><button data-tab="chores"><span>＋</span>Chores</button></nav>
+</div>
+<div class="overlay hidden" id="modal"><div class="sheet" id="sheet"></div></div>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), KEY='stillday-v1';
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const state=load();
+function fresh(){return {version:1,dayKey:'',index:0,done:[],skipped:[],notes:{},entries:[],chores:[],tomorrowChores:[],jobPaused:null,week:5,weights:{},calBest:{},people:0,extraUntil:0}}
+function load(){try{return Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return fresh()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function keyDate(d=new Date()){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function minutes(d=new Date()){return d.getHours()*60+d.getMinutes()}
+function fmt(m){return Math.floor(m/60)%24+':'+String(m%60).padStart(2,'0')}
+function day(){return new Date().getDay()}
+const gymDays={1:'Chest and triceps',2:'Legs and abs A',3:'Back and biceps',5:'Shoulders and arms',6:'Legs and abs B'};
+const workouts={
+5:{
+'Chest and triceps':[['Barbell bench press',3,'8',8,'3–4'],['Machine incline chest press',3,'12',8,'2–3'],['Pec deck',3,'12',8,'1–2'],['Assisted dip',3,'6',8,'1–2'],['Cable tricep kickback',3,'15',8,'1–2']],
+'Legs and abs A':[['Deadlift',3,'5',8,'3–4'],['Goblet squat',3,'12',8,'2–3'],['Dumbbell single-leg hip thrust',3,'10',9,'2–3'],['Leg press',3,'12',8,'1–2'],['Lying leg curl',3,'15',9,'1–2'],['Standing calf raise',3,'8',8,'1–2'],['Bicycle crunch',3,'12',8,'1–2']],
+'Back and biceps':[['Lat pulldown',3,'6',8,'2–3'],['Dumbbell row',3,'12',8,'2–3'],['Barbell bent over row',3,'12',8,'2–3'],['Reverse pec deck',3,'15',8,'1–2'],['EZ bar curl',3,'15',8,'1–2']],
+'Shoulders and arms':[['Dumbbell seated shoulder press',3,'10',8,'3–4'],['Cable lateral raise',3,'10',8,'1–2'],['Dumbbell bent over lateral raise',3,'12',8,'1–2'],['Dumbbell floor press',2,'15',8,'1–2'],['Hammer curl',2,'8',8,'1–2']],
+'Legs and abs B':[['Back squat',3,'8',8,'3–4'],['Barbell hip thrust',3,'8',8,'2–3'],['Romanian deadlift',3,'12',8,'2–3'],['Seated leg curl',3,'8',9,'1–2'],['Standing calf raise',3,'6',9,'1–2'],['Hanging leg raise',3,'6',8,'1–2'],['Machine seated hip abduction',3,'20',9,'1–2']]},
+1:{
+'Chest and triceps':[['Barbell bench press',3,'6',7,'3–4'],['Dumbbell incline press',3,'8',8,'2–3'],['Cable flye',3,'12',8,'1–2'],['Assisted dip',3,'10',7,'1–2'],['Dumbbell skull crusher',3,'12',8,'1–2']],
+'Legs and abs A':[['Back squat',3,'6',7,'3–4'],['Romanian deadlift',3,'8',7,'2–3'],['Barbell hip thrust',3,'12',8,'2–3'],['Leg extension',3,'12',8,'1–2'],['Leg curl',3,'12',8,'1–2'],['Standing calf raise',2,'8',7,'1–2'],['Crunch',2,'12',7,'1–2']],
+'Back and biceps':[['Reverse grip lat pulldown',3,'8',8,'2–3'],['Cable seated row',3,'10',8,'2–3'],['Chest-supported T-bar row',3,'12',8,'2–3'],['Seated face pull',3,'15',8,'1–2'],['Dumbbell supinated curl',3,'12',8,'1–2']],
+'Shoulders and arms':[['Military press',3,'6',7,'3–4'],['Dumbbell lateral raise',3,'12',8,'1–2'],['Cable reverse flye',3,'15',8,'1–2'],['Single-arm rope tricep extension',2,'12',8,'1–2'],['Single-arm cable curl',2,'12',8,'1–2']],
+'Legs and abs B':[['Deadlift',3,'5',7,'3–4'],['Dumbbell walking lunge',3,'10 each leg',8,'2–3'],['Single-leg leg extension',2,'15',8,'1–2'],['Single-leg lying leg curl',2,'15',8,'1–2'],['Machine seated hip abduction',3,'15',7,'1–2'],['Standing calf raise',2,'12',8,'1–2'],['Plank',3,'20 sec',8,'1–2']]}
+};
+function card(id,title,cat,start,end,steps,kind='reflect',opts={}){return {id,title,cat,start,end,steps,kind,...opts}}
+function schedule(now){
+ const d=day(), t=minutes(now), list=[];
+ const add=(c)=>list.push(c);
+ // Hard clock anchors, then flexible morning and work blocks.
+ if(t<360)add(card('sleep','Sleep','FITNESS',t,360,['Lights out until morning.'],'night'));
+ if(t>=240&&t<370)add(card('water','Water and teeth','FITNESS',360,370,['Drink a full glass of water.','Brush and floss.'],'dawn'));
+ if(gymDays[d]&&t<500&&t>=360)add(card('gym','Gym','FITNESS',370,370+(d===2||d===6?75:60),['Bike to the gym.','Today: '+gymDays[d]+'.','Bike home.'],'move',{gym:true}));
+ if(t>=360&&t<500&&d!==0&&d!==4&&!gymDays[d]&&t<390){} 
+ if(t<470&&t>=360)add(card('shower','Shower','FITNESS',430,450,['Shower and skincare.','Hair and shave.'],'reflect'));
+ if(t<500&&t>=440)add(card('oats','Oat bowl','FITNESS',450,470,['Take last night’s bowl from the fridge.','Add the banana and almonds.'],'food',{recipe:'oats'}));
+ if(d===0&&t<510)add(card('sunday','Sunday setup','SOCIAL AND HOBBIES',470,485,['Pick the week’s project.','Buy the week’s food at Costco.','Line up something to go to.'],'reflect'));
+ if(d===0&&t<600)add(card('cook-sun','Cook chili','FITNESS',485,530,['Brown the turkey.','Add the rest and simmer 25 minutes.'],'food',{recipe:'chili',batch:4}));
+ if(d===4&&t<600)add(card('cook-thu','Cook chili','FITNESS',485,530,['Brown the turkey.','Add the rest and simmer 25 minutes.'],'food',{recipe:'chili',batch:3}));
+ if(t<510)add(card('free-am','Free time','SOCIAL AND HOBBIES',470,510,['A breather before your project.'],'reflect'));
+ // Projects get whatever usable time remains before lunch and afternoon.
+ let projectStart=Math.max(510,t), projectEnd=Math.min(690,projectStart+180);
+ if(t<690&&projectEnd-projectStart>=30)add(card('project','Project','WORK',projectStart,projectEnd,['Phone off, or in another room.','Pick up where you left off.','Only this until the end.'],'work',{noteKey:'project'}));
+ if(t<750&&t<690+20)add(card('lunch','Chili','FITNESS',690,710,['Heat one serving.','Eat away from the desk.'],'food',{recipe:'chili'}));
+ if(t>=660&&t<710)add(card('lunch','Chili','FITNESS',690,710,['Heat one serving.','Eat away from the desk.'],'food',{recipe:'chili'}));
+ // Math follows the project/lunch sequence, never precedes a viable project.
+ if(t<810)add(card('math','Math and physics','SOCIAL AND HOBBIES',710,770,['Go to the library or a coffee shop.','One chapter, with pen and paper.'],'reflect',{noteKey:'math'}));
+ if([1,3,5].includes(d)){
+  const ex=[['pullups','Pull-ups',780],['pushups','Push-ups',870],['dips','Dips',960],['raises','Hanging leg raises',1050]];
+  ex.forEach(([id,title,start])=>{if(t<start+15&&t<1200)add(card(id,title,'FITNESS',start,start+15,['Go down to the building gym.','Two or three sets to failure.'],'move',{cal:true}))});
+ }
+ if(t<1080){
+  let openStart=Math.max(770,t),openEnd=1080;
+  add(card(d===6?'goout':'open','Open time','SOCIAL AND HOBBIES',openStart,openEnd,[d===6?'Your weekly outing. Get out.':'Job work if it came in. Otherwise get out, be around people.'],'reflect',{open:true}));
+ }
+ if(t<1080&&t>=1080-1)add(card('dinner','Chili','FITNESS',1080,1100,['Heat your second serving.'],'food',{recipe:'chili'}));
+ if(t<1110)add(card('reset','Room reset','FITNESS',1100,1110,['Ten minutes, then stop.','Mix tomorrow’s oat bowl.','On weekends, clean the car if it needs it.'],'reflect',{recipe:'oats'}));
+ if(t<1260)add(card('free-pm','Free time','SOCIAL AND HOBBIES',1110,1260,['The evening is yours.'],'night'));
+ if(d===4&&t<1170)add(card('soccer','Soccer','SOCIAL AND HOBBIES',1140,1230,['Pack shoes and water.','Play.'],'move'));
+ if(t<1275)add(card('tomorrow','Tomorrow','FITNESS',1260,1275,['Write down any chores for tomorrow.'],'night'));
+ if(t<1320)add(card('screens','Screens off','FITNESS',1290,1320,['Brush and floss.','Phone away, then bed.'],'night'));
+ if(t>=1320||t<240)add(card('sleep','Sleep','FITNESS',1320,1800,['Lights out until morning.'],'night'));
+ // Remove completed/skipped and stale cards. A card currently in progress remains first.
+ const usable=list.filter(c=>!state.done.includes(c.id)&&!state.skipped.includes(c.id)&&c.end>t);
+ usable.sort((a,b)=>a.start-b.start);
+ return usable;
+}
+let current=null, history=[], noteDraft='', selectedRating=0, timerStart=Date.now();
+function setScene(c,now){let h=now.getHours(),scene=$('scene');scene.className='scene '+(c?.kind||'reflect')+(h>=20||h<5?' night':h<8?' dawn':'');let sunX=Math.max(8,Math.min(78,(h/24)*100));scene.style.setProperty('--sun-x',sunX+'%');scene.style.setProperty('--sun-y',(h<6?55:h>18?45:Math.max(8,50-Math.abs(12-h)*4))+'%');$('sceneMark').textContent=({work:'⌘',food:'◒',move:'↗',night:'☾',dawn:'☼',reflect:'✳'})[c?.kind]||'✳';$('sceneLabel').textContent= h<6?'Before the world wakes':h<12?'Morning, at your pace':h<17?'The day is open':'Let the light soften';}
+function render(){
+ const now=new Date(),k=keyDate(now);if(state.dayKey!==k){state.dayKey=k;state.done=[];state.skipped=[];state.index=0;state.people=0;state.chores=state.tomorrowChores||[];state.tomorrowChores=[];save()}
+ $('dateLine').textContent=now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});$('clock').textContent=now.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+ const arr=schedule(now);current=arr[0]||card('pause','A little open space','SOCIAL AND HOBBIES',minutes(now),minutes(now)+30,['Take a breath. You can begin again whenever you are ready.'],'reflect');
+ setScene(current,now);$('category').textContent=current.cat;$('activity').textContent=current.title;$('duration').textContent=current.id==='sleep'?'Until morning':current.open?'Until 6:00 p.m.':current.end-current.start+' min';$('steps').innerHTML=current.steps.map(s=>'<li>'+esc(s)+'</li>').join('');
+ let note=state.notes[current.noteKey||current.id];$('lastnote').innerHTML=note?'<div class="lastnote"><b>Last time you left off</b>'+esc(note)+'</div>':'';
+ $('doneBtn').textContent=current.open?'Next card':'I’m done';$('extraBtn').textContent=current.open?'Ask for the next card early':'No rush';$('extraBtn').classList.toggle('hidden',!current.open);
+ $('backBtn').disabled=history.length===0;$('backBtn').style.opacity=history.length?1:.35;
+ save();
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function advance(skip=false){
+ if(!current)return;
+ if(!skip&&current.id!=='pause'){showFinish(current);return}
+ history.push(current);if(skip)state.skipped.push(current.id);else state.done.push(current.id);save();render();
+}
+function showFinish(c){
+ selectedRating=0;noteDraft='';
+ const isLog=['project','math','gym','pullups','pushups','dips','raises'].includes(c.id);
+ $('sheet').innerHTML=`<h2>${c.id==='project'?'Leave yourself a thread': 'A small closing note'}</h2><p class="muted">Optional. One tap skips this entirely.</p><div class="stars" id="ratingStars">${[1,2,3,4,5].map(n=>`<button data-rating="${n}" aria-label="${n} out of 5">${n}</button>`).join('')}</div><textarea class="field textarea" id="noteInput" placeholder="${c.id==='project'?'What moved forward? Where should you pick up?':'What did you do?'}"></textarea><div class="sheet-actions"><button class="secondary" id="skipNote">Skip note</button><button class="primary" id="saveNote">Save & continue</button></div>`;
+ $('modal').classList.remove('hidden');
+ $('ratingStars').onclick=e=>{let b=e.target.closest('button');if(!b)return;selectedRating=+b.dataset.rating;[...$('ratingStars').children].forEach(x=>x.classList.toggle('sel',+x.dataset.rating<=selectedRating))};
+ $('noteInput').value=state.notes[c.noteKey||c.id]||'';$('noteInput').oninput=e=>{noteDraft=e.target.value;state.notes[c.noteKey||c.id]=noteDraft;save()};
+ const finish=saveEntry=>{let n=$('noteInput').value;if(saveEntry||n||selectedRating){state.notes[c.noteKey||c.id]=n;state.entries.push({id:Date.now(),date:keyDate(),time:new Date().toISOString(),activity:c.title,activityId:c.id,rating:selectedRating,note:n})}state.done.push(c.id);history.push(c);save();$('modal').classList.add('hidden');render()};
+ $('skipNote').onclick=()=>finish(false);$('saveNote').onclick=()=>finish(true);
+}
+$('doneBtn').onclick=()=>advance(false);$('skipBtn').onclick=()=>advance(true);
+$('backBtn').onclick=()=>{let prev=history.pop();if(prev){state.done=state.done.filter(x=>x!==prev.id);state.skipped=state.skipped.filter(x=>x!==prev.id);save();render()}};
+$('extraBtn').onclick=()=>{if(current?.open){state.done.push(current.id);history.push(current);save();render()}};
+function tab(name){$('main').classList.toggle('hidden',name!=='today');$('journalView').classList.toggle('hidden',name!=='journal');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));if(name==='journal')renderJournal();if(name==='chores')showChores()}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));$('journalBtn').onclick=()=>tab('journal');
+function weekStart(date){let d=new Date(date);d.setDate(d.getDate()-((d.getDay()+6)%7));d.setHours(0,0,0,0);return d}
+function renderJournal(){
+ const filter=$('filterActivity').value;let entries=state.entries.filter(e=>!filter||e.activityId===filter);let start=weekStart(new Date());entries=entries.filter(e=>new Date(e.date+'T12:00:00')>=start);
+ const activities=[...new Set(state.entries.map(e=>e.activityId))];$('filterActivity').innerHTML='<option value="">All activities</option>'+activities.map(id=>`<option value="${esc(id)}">${esc(state.entries.find(e=>e.activityId===id).activity)}</option>`).join('');$('filterActivity').value=filter;
+ let groups={};entries.forEach(e=>(groups[e.activity]??=[]).push(e));
+ let summary=Object.entries(groups).map(([a,es])=>{let rated=es.filter(e=>e.rating);let avg=rated.length?(rated.reduce((s,e)=>s+e.rating,0)/rated.length).toFixed(1):'—';return `<div class="entry"><strong>${esc(a)}</strong><div class="muted">${es.length} ${es.length===1?'entry':'entries'} · average ${avg}/5</div></div>`}).join('');
+ let logs=entries.slice().reverse().map(e=>`<div class="entry"><div class="row"><strong>${esc(e.activity)}</strong><button class="smallbtn" data-edit="${e.id}">Edit</button><button class="smallbtn" data-del="${e.id}">Delete</button></div><div class="muted">${new Date(e.time).toLocaleString()} · ${e.rating?e.rating+'/5':'No rating'}</div><div style="font-size:13px;margin-top:6px">${esc(e.note||'No note')}</div></div>`).join('');
+ $('journalEntries').innerHTML=(summary?'<h3 style="font-size:11px;letter-spacing:.1em;color:#788174">THIS WEEK</h3>'+summary:'<p class="muted">No entries this week. That is perfectly fine.</p>')+'<h3 style="font-size:11px;letter-spacing:.1em;color:#788174;margin-top:22px">ENTRIES</h3>'+logs;
+ $('journalEntries').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{state.entries=state.entries.filter(e=>e.id!=b.dataset.del);save();renderJournal()});
+ $('journalEntries').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{let e=state.entries.find(x=>x.id==b.dataset.edit);$('sheet').innerHTML=`<h2>Edit entry</h2><div class="stars">${[1,2,3,4,5].map(n=>`<button data-r="${n}" class="${e.rating===n?'sel':''}">${n}</button>`).join('')}</div><textarea class="field textarea" id="editText">${esc(e.note)}</textarea><div class="sheet-actions"><button class="primary" id="editSave">Save</button></div>`;$('modal').classList.remove('hidden');$('sheet').querySelectorAll('[data-r]').forEach(x=>x.onclick=()=>{e.rating=+x.dataset.r;$('sheet').querySelectorAll('[data-r]').forEach(y=>y.classList.toggle('sel',y===x))});$('editSave').onclick=()=>{e.note=$('editText').value;save();$('modal').classList.add('hidden');renderJournal()}});
+}
+$('filterActivity').onchange=renderJournal;
+$('copyWeek').onclick=()=>{let s=state.entries.map(e=>`${e.date} ${e.activity} ${e.rating?e.rating+'/5':''}\n${e.note}`).join('\n\n');navigator.clipboard?.writeText(s).then(()=>alert('This week’s entries copied.')).catch(()=>alert(s))};
+function showChores(){
+ $('main').classList.add('hidden');$('journalView').classList.remove('hidden');$('journalEntries').innerHTML='';$('filterActivity').classList.add('hidden');$('copyWeek').classList.add('hidden');$('journalView').querySelector('h2').textContent='A few things to carry';
+ $('journalEntries').innerHTML=`<p class="muted">Chores stay in open time and evening free time. Anything unfinished carries forward.</p><div class="row"><input class="field" id="newChore" placeholder="Add a small chore"><button class="smallbtn" id="addChore">Add</button></div>`+state.chores.map((c,i)=>`<div class="entry row"><span>${esc(c)}</span><button class="smallbtn" data-chore="${i}">Done</button><button class="smallbtn" data-move="${i}">Tomorrow</button></div>`).join('');
+ $('addChore').onclick=()=>{let v=$('newChore').value.trim();if(v){state.chores.push(v);save();showChores()}};
+ $('journalEntries').querySelectorAll('[data-chore]').forEach(b=>b.onclick=()=>{state.chores.splice(+b.dataset.chore,1);save();showChores()});
+ $('journalEntries').querySelectorAll('[data-move]').forEach(b=>{b.onclick=()=>{let c=state.chores.splice(+b.dataset.move,1)[0];state.tomorrowChores.push(c);save();showChores()}});
+}
+$('backupBtn').onclick=()=>{$('sheet').innerHTML=`<h2>Your data, yours</h2><p class="muted">Export a backup file or restore one from this device. Your data stays in this browser.</p><button class="primary" id="exportData">Export backup</button><label class="smallbtn" style="display:block;text-align:center;margin-top:10px">Restore backup<input id="restoreData" type="file" accept="application/json" hidden></label><div class="sheet-actions"><button class="secondary" id="closeBackup">Close</button></div>`;$('modal').classList.remove('hidden');$('closeBackup').onclick=()=>$('modal').classList.add('hidden');$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='stillday-backup.json';a.click();URL.revokeObjectURL(a.href)};$('restoreData').onchange=async e=>{try{let obj=JSON.parse(await e.target.files[0].text());if(!obj||!Array.isArray(obj.entries))throw Error();localStorage.setItem(KEY,JSON.stringify(Object.assign(fresh(),obj)));location.reload()}catch(err){alert('That backup could not be read.')}}};
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+if(location.protocol==='file:')document.body.insertAdjacentHTML('beforeend','<p class="muted" style="text-align:center">For offline installation, serve these files from GitHub Pages.</p>');
+render();setInterval(()=>{if(!$('modal').classList.contains('hidden'))return;render()},30000);
+})();
+</script>
+</body></html>
